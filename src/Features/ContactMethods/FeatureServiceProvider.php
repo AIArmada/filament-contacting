@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace AIArmada\FilamentContacting\Features\ContactMethods;
 
 use AIArmada\Contacting\Features\ContactMethods\Models\ContactMethod;
+use AIArmada\FilamentContacting\Contracts\AdminPanelContribution;
 use AIArmada\FilamentContacting\Features\ContactMethods\Policies\ContactMethodPolicy;
-use AIArmada\FilamentContacting\Platform\FeatureModule as FeatureModuleContract;
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
-final class FeatureModule implements FeatureModuleContract
+final class FeatureServiceProvider extends ServiceProvider
 {
-    public function register(Application $app): void {}
+    public function register(): void
+    {
+        $this->app->tag(Extensions\AdminPanelContribution::class, AdminPanelContribution::class);
+    }
 
-    public function boot(Application $app): void
+    public function boot(): void
     {
         Gate::policy(ContactMethod::class, ContactMethodPolicy::class);
     }
